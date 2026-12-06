@@ -180,7 +180,7 @@
 </style>
 <style id="temu-case-styles">
 #project { overflow-x: clip; }
-#project > .project-page { min-height: 0; padding-bottom: 0; background: #ffb1ed; }
+#project > .project-page { min-height: 0; padding-bottom: 0; background: #fff4cc; }
 #temu-case {
   --temu-rule: #d9d6d1;
   --temu-panel: #fff1e6;
@@ -322,7 +322,6 @@
     gap: .5rem;
     overflow-x: auto;
   }
-  #temu-case .temu-case__section--illustration .temu-case__placeholder { padding: .25rem; gap: .15rem; }
 }
 #temu-case > :where(.temu-case__study) > .temu-case__section--color {
   display: grid;
@@ -416,15 +415,7 @@
   margin: 0;
 }
 #temu-case .temu-case__image::before { content: none; }
-.temu-case__placeholder {
-  display: grid;
-  gap: .35rem;
-  padding: .75rem;
-  font: 500 clamp(.75rem, 1.3vw, 1rem)/1.45 'MiSans Paragraph', Tight, "Microsoft YaHei", sans-serif;
-}
-.temu-case__placeholder strong { color: var(--ink); font-size: 1.15em; }
-.temu-case__placeholder small { color: var(--accent); font-size: .85em; }
-.temu-case__placeholder p { margin: 0; }
+#temu-case .temu-case__image:not(.is-loaded) { background: #f1eee8; }
 #temu-case .temu-case__image img { position: absolute; inset: 0; object-fit: contain; visibility: hidden; }
 #temu-case .temu-case__section--overview .temu-case__image video {
   position: absolute;
@@ -442,7 +433,6 @@
     transform: translate(var(--temu-pointer-x), var(--temu-pointer-y)) scale(1.045);
   }
 }
-.temu-case__image.is-loaded .temu-case__placeholder { display: none; }
 </style>
 <script src="./temu-case.js" defer></script>
 <style id="portfolio-light-theme">
@@ -1186,10 +1176,8 @@ body:has(> #experimentProject:not([hidden])) > header .pill:hover {
   font-family: 'MiSans Paragraph', Tight, "Microsoft YaHei", sans-serif;
   line-height: var(--body-leading);
 }
-.temu-case__placeholder p { font-size: var(--body-copy-size); line-height: var(--body-leading); }
 .hot-topline, .gold-branch-label { font-family: 'Douyin Sans Title', Tight, Arial, sans-serif; }
 .hot-list p strong { font-family: 'Douyin Sans Title', "Microsoft YaHei", Arial, sans-serif; }
-.temu-case__placeholder strong { font-family: 'Douyin Sans Title', Tight, "Microsoft YaHei", sans-serif; }
 #about {
   background: var(--portfolio-paper);
   color: var(--ink);
@@ -1279,6 +1267,19 @@ body:has(> #experimentProject:not([hidden])) > header .pill:hover {
   object-fit: cover;
   object-position: 50% 48%;
 }
+.about-profile__portrait canvas {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.about-profile__portrait.is-draggable {
+  -webkit-touch-callout: none;
+}
+.about-profile__portrait.is-held { cursor: grabbing; }
+.about-profile__portrait.is-deformed > img { opacity: 0; }
 .about-profile h3, .about-details h3 {
   margin: 0;
   font: 800 clamp(1.8rem, 3.35vw, 3.75rem)/1 Tight, Arial, sans-serif;
@@ -1771,7 +1772,8 @@ if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduce
     </div>
     <figure class="about-profile__portrait">
       <div class="about-cat" aria-hidden="true"><img src="./封面图片素材/Group%2019.png" alt="" width="2752" height="1536" loading="lazy" decoding="async"></div>
-      <img src="./封面图片素材/kenny-portrait.jpg" alt="黄政南的个人照片" width="960" height="1706" loading="lazy" decoding="async">
+      <img src="./封面图片素材/kenny-portrait.jpg" alt="黄政南的个人照片" width="960" height="1706" loading="lazy" decoding="async" draggable="false">
+      <canvas hidden aria-hidden="true"></canvas>
     </figure>
   </section>
 
@@ -3098,7 +3100,7 @@ function startProjectAuto(){
     }
     nextIndex=(nextIndex+1)%projectImages.length;
     incoming=loadProjectImage(nextIndex);
-  },1000/projectCards.length);
+  },750/projectCards.length);
 }
 function showVisualExperiments(){stopProjectAuto();document.body.classList.add('work-mode','experiments-mode');document.body.classList.remove('project-mode','hot-mode','gold-mode','highlight-mode','planet-mode');hidePortfolio();$('#project').hidden=true;$('#hotProject').hidden=true;$('#goldProject').hidden=true;$('#highlightProject').hidden=true;$('#planetProject').hidden=true;$('#experimentProject').hidden=true;$('#experimentProject').hidden=false;dialog.close();target=null;scrollTo({top:0,behavior:'instant'});if(location.hash!=='#project-experiments')location.hash='project-experiments'}function showPlanetProject(){stopProjectAuto();document.body.classList.add('work-mode','planet-mode');document.body.classList.remove('project-mode','hot-mode','gold-mode','highlight-mode');hidePortfolio();$('#project').hidden=true;$('#hotProject').hidden=true;$('#goldProject').hidden=true;$('#highlightProject').hidden=true;$('#planetProject').hidden=false;dialog.close();target=null;scrollTo({top:0,behavior:'instant'});if(location.hash!=='#project-planet')location.hash='project-planet'}function showHighlightProject(){stopProjectAuto();document.body.classList.add('work-mode','highlight-mode');document.body.classList.remove('project-mode','hot-mode','gold-mode','planet-mode');hidePortfolio();$('#project').hidden=true;$('#hotProject').hidden=true;$('#goldProject').hidden=true;$('#planetProject').hidden=true;$('#experimentProject').hidden=true;$('#highlightProject').hidden=false;dialog.close();target=null;scrollTo({top:0,behavior:'instant'});if(location.hash!=='#project-highlight')location.hash='project-highlight'}function showGoldProject(){stopProjectAuto();document.body.classList.add('work-mode','gold-mode');document.body.classList.remove('project-mode','hot-mode','highlight-mode','planet-mode');hidePortfolio();$('#project').hidden=true;$('#hotProject').hidden=true;$('#highlightProject').hidden=true;$('#planetProject').hidden=true;$('#experimentProject').hidden=true;$('#goldProject').hidden=false;dialog.close();target=null;scrollTo({top:0,behavior:'instant'});if(location.hash!=='#project-gold')location.hash='project-gold'}function showHotProject(){stopProjectAuto();document.body.classList.add('work-mode','hot-mode');document.body.classList.remove('project-mode','gold-mode','highlight-mode','planet-mode');hidePortfolio();$('#project').hidden=true;$('#goldProject').hidden=true;$('#highlightProject').hidden=true;$('#planetProject').hidden=true;$('#experimentProject').hidden=true;$('#hotProject').hidden=false;dialog.close();target=null;scrollTo({top:0,behavior:'instant'});if(location.hash!=='#project-hot-track')location.hash='project-hot-track'}function showProject(){stopProjectAuto();document.body.classList.add('project-mode');document.body.classList.remove('hot-mode','gold-mode','highlight-mode','planet-mode');hidePortfolio();$('#hotProject').hidden=true;$('#goldProject').hidden=true;$('#highlightProject').hidden=true;$('#planetProject').hidden=true;$('#experimentProject').hidden=true;$('#project').hidden=false;dialog.close();target=null;startProjectAuto();scrollTo({top:0,behavior:'instant'});if(location.hash!=='#project-temu')location.hash='project-temu'}
 const projectSections = ['project','hotProject','goldProject','highlightProject','planetProject','experimentProject'];
@@ -3309,6 +3311,7 @@ const strategyTrack=$('#hot-strategy .hot-strategy-track');const strategyProgres
   </div>
 </section>
 <section class="experiment-section" id="experiment-commercial"><div class="experiment-section-heading"><p class="experiment-index">03 / GAME VISUAL</p></div><div class="experiment-gallery experiment-gallery--commercial"><figure class="hot-media hot-media--wide hot-media--orange"><img src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/5.png?v=3" alt="商业视觉 5.png"></figure><figure class="hot-media hot-media--wide hot-media--accent"><img src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/6.png?v=3" alt="商业视觉 6.png"></figure><figure class="hot-media hot-media--wide hot-media--violet"><img src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/7.png?v=3" alt="商业视觉 7.png"></figure><figure class="hot-media hot-media--wide hot-media--green"><img src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/8.png?v=3" alt="商业视觉 8.png"></figure></div></section><section class="experiment-section" id="experiment-illustration"><div class="experiment-section-heading"><p class="experiment-index">04 / ILLUSTRATION</p></div><div class="experiment-gallery"><figure class="hot-media hot-media--detail hot-media--violet"><img src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/A.png?v=2" alt="插画创作 A.png"></figure><figure class="hot-media hot-media--wide hot-media--accent"><img src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/B.png" alt="插画创作 B.png"></figure><figure class="hot-media hot-media--wide hot-media--green"><img src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/C.png?v=2" alt="插画创作 C.png"></figure><figure class="hot-media hot-media--tall hot-media--orange"><img src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/D.png?v=2" alt="插画创作 D.png"></figure></div></section><section class="experiment-section" id="experiment-commercial-extra"><div class="experiment-section-heading"><p class="experiment-index">05 / COMMERCIAL BANNERS</p></div><div class="experiment-gallery experiment-gallery--commercial"><figure class="hot-media hot-media--wide hot-media--orange"><img src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/1.png?v=2" alt="商业视觉 1.png"></figure><figure class="hot-media hot-media--wide hot-media--accent"><img src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/2.png?v=2" alt="商业视觉 2.png"></figure><figure class="hot-media hot-media--wide hot-media--violet"><img src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/3.png?v=2" alt="商业视觉 3.png"></figure><figure class="hot-media hot-media--wide hot-media--green"><img src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/4.png?v=2" alt="商业视觉 4.png"></figure></div></section><div class="experiment-bottom"><span class="hot-note">VISUAL EXPERIMENTS / 2025—2026</span></div></div><button id="experimentBackWork" class="project-back" type="button">Back to work</button></main>
+<script src="./about-portrait.js" defer></script>
 </body></html>
 
 

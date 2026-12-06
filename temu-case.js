@@ -220,17 +220,10 @@
     return node;
   }
 
-  function imageCard({ name, size, ratio, description, src, videoSrc, caption, pointerMotion }, showLabel = false) {
+  function imageCard({ name, ratio, src, videoSrc, caption, pointerMotion }, showLabel = false) {
     const visibleCaption = caption || (showLabel ? name : '');
     const card = element(visibleCaption ? 'div' : 'figure', 'hot-media temu-case__image');
-    const placeholder = element(visibleCaption ? 'div' : 'figcaption', 'temu-case__placeholder');
-    placeholder.append(
-      element('strong', '', name),
-      element('small', '', `${size.join(' × ')} px · ${ratio.join(':')}`),
-    );
-    if (description) placeholder.append(element('p', '', description));
     card.style.aspectRatio = ratio.join(' / ');
-    card.append(placeholder);
     if (videoSrc) {
       const video = element('video');
       video.setAttribute('aria-label', name);
