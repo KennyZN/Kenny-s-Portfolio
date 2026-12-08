@@ -120,6 +120,7 @@
     {
       title: '插画手稿',
       key: 'illustration',
+      pointerMotion: true,
       label: 'ILLUSTRATION',
       subtitle: 'Illustration explorations',
       body: '确定「寿司 × 相扑」的创意方向后，我画了几版手稿，尝试调整角色的姿态、表情，以及寿司与人物的结合方式。最终选定趴姿的相扑角色，让寿司的轮廓从背部自然延伸出来。这个造型保留了相扑选手标志性的发髻和表情，缩小到 Banner 尺寸时，角色轮廓也依然清楚。',
@@ -258,8 +259,8 @@
     card.addEventListener('pointermove', event => {
       if (event.pointerType !== 'mouse' || !motionAllowed.matches) return;
       const { left, top, width, height } = card.getBoundingClientRect();
-      card.style.setProperty('--temu-pointer-x', `${(event.clientX - left - width / 2) / width * 3}%`);
-      card.style.setProperty('--temu-pointer-y', `${(event.clientY - top - height / 2) / height * 3}%`);
+      card.style.setProperty('--temu-pointer-x', `${(event.clientX - left - width / 2) / width * 2}%`);
+      card.style.setProperty('--temu-pointer-y', `${(event.clientY - top - height / 2) / height * 2}%`);
       card.classList.add('is-pointer-active');
     });
     const reset = () => card.classList.remove('is-pointer-active');
@@ -319,6 +320,56 @@
     function scrollToCard(index) {
       gallery.scrollTo({ left: cardCenter(cards[index]) - gallery.clientWidth / 2 });
     }
+
+    let drag = null;
+    let suppressClick = false;
+
+    gallery.addEventListener('dragstart', event => event.preventDefault());
+    gallery.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      suppressClick = false;
+      drag = { id: event.pointerId, x: event.clientX, left: gallery.scrollLeft, index: activeIndex };
+    });
+    gallery.addEventListener('pointermove', event => {
+      if (drag?.id !== event.pointerId || !(event.buttons & 1)) return;
+      const distance = event.clientX - drag.x;
+      if (!suppressClick) {
+        if (Math.abs(distance) < 6) return;
+        suppressClick = true;
+        gallery.setPointerCapture(event.pointerId);
+        gallery.classList.add('is-dragging');
+      }
+      gallery.scrollLeft = drag.left - distance;
+    });
+    function finishDrag(event) {
+      if (drag?.id !== event.pointerId) return;
+      const { index, x } = drag;
+      drag = null;
+      if (!suppressClick) return;
+      const distance = event.clientX - x;
+      const next = event.type === 'pointerup' && Math.abs(distance) >= 24
+        ? index - Math.sign(distance)
+        : index;
+      gallery.classList.remove('is-dragging');
+      scrollToCard(Math.max(0, Math.min(cards.length - 1, next)));
+    }
+    gallery.addEventListener('pointerup', finishDrag);
+    gallery.addEventListener('pointercancel', finishDrag);
+    gallery.addEventListener('lostpointercapture', finishDrag);
+    gallery.addEventListener('click', event => {
+      if (suppressClick && event.pointerType === 'mouse') {
+        suppressClick = false;
+        return;
+      }
+      const index = cards.indexOf(event.target.closest('figure'));
+      if (index !== -1 && index !== activeIndex) scrollToCard(index);
+    });
+    gallery.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const next = activeIndex + (event.key === 'ArrowRight' ? 1 : -1);
+      scrollToCard(Math.max(0, Math.min(cards.length - 1, next)));
+    });
 
     gallery.addEventListener('scroll', updateActiveCard, { passive: true });
     new ResizeObserver(updateActiveCard).observe(gallery);
@@ -506,4 +557,16 @@
   };
   renderCase(caseStudy, sections, 'temu');
   renderCase(caseStudy, secondCaseSections, 'temu-case-2');
+  const otherProjects = ':is(#hotProject, #goldProject, #highlightProject, #planetProject, #experimentProject)';
+  for (const image of document.querySelectorAll(otherProjects + ' img[src]')) {
+    if (image.closest('#hot-track-display, #hot-advantages')) continue;
+    const source = image.getAttribute('src');
+    if (!/\.(?:png|jpe?g|webp|avif|svg)(?:[?#]|$)/i.test(source)) continue;
+    const frame = image.parentElement;
+    if (!frame.classList.contains('project-image-motion')) {
+      frame.classList.add('project-image-motion');
+      enableImagePointerMotion(frame);
+    }
+    image.classList.add('project-image-motion__asset');
+  }
 })();
