@@ -559,7 +559,7 @@
   renderCase(caseStudy, secondCaseSections, 'temu-case-2');
   const otherProjects = ':is(#hotProject, #goldProject, #highlightProject, #planetProject, #experimentProject)';
   for (const image of document.querySelectorAll(otherProjects + ' img[src]')) {
-    if (image.closest('#hot-track-display, #hot-advantages')) continue;
+    if (image.closest('#hot-track-display, #hot-advantages, .experiment-ui-gallery')) continue;
     const source = image.getAttribute('src');
     if (!/\.(?:png|jpe?g|webp|avif|svg)(?:[?#]|$)/i.test(source)) continue;
     const frame = image.parentElement;

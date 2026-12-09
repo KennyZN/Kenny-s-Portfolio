@@ -31,9 +31,9 @@
 }
 .project-copy__video {
   flex: 0 0 auto;
-  inline-size: 3.35em;
-  block-size: 1em;
-  margin-inline: -.22em;
+  inline-size: 4.1em;
+  block-size: 1.2em;
+  margin-inline: -.28em;
   object-fit: cover;
 }
 .project-copy p{font:500 var(--body-copy-size)/var(--body-leading) 'MiSans Paragraph', Tight,"Segoe UI","Microsoft YaHei",sans-serif;max-width:70rem;margin:0 auto;text-align:center;opacity:.9}
@@ -50,9 +50,9 @@
   min-width: 0;
   aspect-ratio: 10 / 11;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: clamp(.35rem, 1vw, 1rem);
-  background: var(--surface-subtle);
+  background: transparent;
 }
 .project-gallery__card img {
   position: absolute;
@@ -193,26 +193,48 @@
 }
 </style>
 <style id="temu-case-styles">
-#project { overflow-x: clip; }
-#project > .project-page { min-height: 0; padding-bottom: 0; background: #fff4cc; }
+#project {
+  --temu-cover-bg: #0b0b0c;
+  --temu-cover-accent: #ff6a00;
+  overflow-x: clip;
+  background: var(--temu-cover-bg);
+}
+#project > .project-page { min-height: 0; padding-bottom: 0; background: var(--temu-cover-bg); }
+#project .project-topline {
+  color: var(--temu-cover-accent);
+  border-color: #ffffff40;
+}
+#project .project-stage {
+  --ink: #fff;
+  --body-ink: #f0eaf0;
+  --muted-ink: #ddd4dd;
+  --line: #ffffff38;
+  color: var(--ink);
+}
+#project .project-copy h1 { color: #fff; }
+#project .project-copy p { color: var(--body-ink); }
 #temu-case {
-  --temu-rule: #d9d6d1;
-  --temu-panel: #fff1e6;
+  --ink: #000;
+  --body-ink: #21191d;
+  --muted-ink: #33232b;
+  --temu-rule: #00000038;
+  --temu-panel: #ffffff;
   --temu-section-gap: clamp(1.5rem, 3.5vw, 3.5rem);
   --temu-space: clamp(1rem, 2.2vw, 3rem);
   overflow-wrap: anywhere;
 }
 #temu-case > .temu-case__study {
-  --temu-case-bg: #E9FCB8;
+  --temu-case-bg: #dceaff;
   display: flow-root;
+  border-top: 3px solid #000;
   background: var(--temu-case-bg);
 }
 #temu-case > .temu-case__study + .temu-case__study {
-  --temu-case-bg: #FFEDD1;
-  margin-top: var(--temu-section-gap);
+  --temu-case-bg: #f7dfc5;
+  border-top: 0;
 }
-#temu-case :is(#temu-development, #temu-color) { --temu-case-bg: #F3FFD5; }
-#temu-case :is(#temu-case-2-development, #temu-case-2-color) { --temu-case-bg: #FFF5E4; }
+#temu-case :is(#temu-development, #temu-color) { --temu-case-bg: #eef5ff; }
+#temu-case :is(#temu-case-2-development, #temu-case-2-color) { --temu-case-bg: #fff0de; }
 #temu-case > :where(.temu-case__study) > .temu-case__section {
   content-visibility: visible;
   padding: 0;
@@ -238,9 +260,9 @@
   gap: var(--temu-space);
   align-items: center;
   padding: clamp(1rem, 3.5vw, 4rem);
-  background: #FFFFFF;
+  background: var(--temu-case-bg);
 }
-#temu-case .temu-case__section--overview .hot-section__index,
+#temu-case .hot-section__index,
 #temu-case .temu-case__section--overview .temu-case__description { color: var(--ink); }
 #temu-case > :where(.temu-case__study) > .temu-case__section--research {
   display: grid;
@@ -273,7 +295,7 @@
   flex: 0 0 var(--research-card-width);
   scroll-snap-align: center;
   padding: clamp(.45rem, 1vw, .9rem);
-  background: #f7f5f2;
+  background: #f9f9f9;
   border-radius: 1.1rem;
 }
 .temu-case__rail-track > figure:first-child {
@@ -282,10 +304,10 @@
 .temu-case__rail-track > figure:last-child {
   margin-inline-end: calc((100% - var(--research-card-width)) / 2);
 }
-#temu-case .temu-case__rail-track > figure[aria-current="true"] { background: #ba8cff; }
-#temu-case .temu-case__rail-track > figure[aria-current="true"] figcaption { color: #171717; }
-#temu-case-2-research .temu-case__rail-track > figure[aria-current="true"] { background: #AF4C7C; }
-#temu-case-2-research .temu-case__rail-track > figure[aria-current="true"] figcaption { color: #FFFFFF; }
+#temu-case .temu-case__rail-track > figure[aria-current="true"] { background: #9bbdff; }
+#temu-case .temu-case__rail-track > figure[aria-current="true"] figcaption { color: #000; }
+#temu-case-2-research .temu-case__rail-track > figure[aria-current="true"] { background: #eeb37d; }
+#temu-case-2-research .temu-case__rail-track > figure[aria-current="true"] figcaption { color: #000; }
 .temu-case__reference { min-width: 0; margin: 0; }
 .temu-case__reference figcaption {
   margin-top: .65rem;
@@ -295,7 +317,7 @@
 #temu-case > :where(.temu-case__study) > .temu-case__section--development {
   padding-inline: var(--page-gutter-left) var(--page-gutter-right);
   border-block: 1px solid var(--temu-rule);
-  background-color: var(--temu-case-bg, #E9FCB8);
+  background-color: var(--temu-case-bg, #dceaff);
 }
 .temu-case__section--development .temu-case__copy,
 .temu-case__section--motion .temu-case__copy {
@@ -437,7 +459,7 @@
   margin: 0;
 }
 #temu-case .temu-case__image::before { content: none; }
-#temu-case .temu-case__image:not(.is-loaded) { background: #f1eee8; }
+#temu-case .temu-case__image:not(.is-loaded) { background: #f9f9f9; }
 #temu-case .temu-case__image img { position: absolute; inset: 0; object-fit: contain; visibility: hidden; }
 #temu-case .temu-case__section--overview .temu-case__image video {
   position: absolute;
@@ -519,6 +541,24 @@ nav .portfolio-nav-link, .signin:hover, .menu:hover { border-radius: 2rem; }
   :root.has-contrast-cursor .portfolio-contrast-cursor { visibility: visible; }
   :root.has-contrast-cursor body :hover { cursor: none !important; }
 }
+.portfolio-morph-cursor {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 2147483647;
+  width: 100px;
+  height: 100px;
+  translate: -50% -50%;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23626070' fill-opacity='.36'/%3E%3Cpath d='M44 56l12-12m-9 0h9v9' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:root.has-contrast-cursor .portfolio-morph-cursor { visibility: visible; }
+:root.has-morph-cursor .portfolio-morph-cursor { opacity: 1; }
+:root.has-morph-cursor .portfolio-contrast-cursor { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-contrast-cursor, .portfolio-morph-cursor { transition: opacity .18s ease; }
+}
 body:has(> .loader[hidden]) > header { z-index: 20; }
 body > header nav .portfolio-nav-link {
   display: block;
@@ -596,6 +636,14 @@ body > header nav:has(.portfolio-nav-link:hover:not([aria-current="page"])) .nav
   --page-gutter-right: max(var(--margin), env(safe-area-inset-right));
 }
 body > header { inset-inline: var(--page-gutter-left) var(--page-gutter-right); }
+body > header.is-scroll-hidden:not(:has(:focus-visible)) {
+  translate: 0 calc(-100% - 2rem);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body > header { transition: translate .28s ease, opacity .24s ease; }
+}
 body > header > aside { justify-self: end; }
 body > header .resume-link {
   display: inline-flex;
@@ -641,6 +689,14 @@ body > header .resume-link:focus-visible { outline: 2px solid currentColor; outl
   padding-inline: var(--page-gutter-left) var(--page-gutter-right);
 }
 #temu-case .temu-case__section--overview .temu-case__description { max-width: none; }
+#temu-case > .temu-case__study:first-child .hot-section__index { color: #1d4f9e; }
+#temu-case > .temu-case__study:first-child h2 { color: #111a2e; }
+#temu-case > .temu-case__study:first-child h2 span { color: rgb(17 26 46 / 79%); }
+#temu-case > .temu-case__study:first-child .temu-case__description { color: rgb(17 26 46 / 73%); }
+#temu-case > .temu-case__study + .temu-case__study .hot-section__index { color: #913e19; }
+#temu-case > .temu-case__study + .temu-case__study h2 { color: #302017; }
+#temu-case > .temu-case__study + .temu-case__study h2 span { color: rgb(48 32 23 / 79%); }
+#temu-case > .temu-case__study + .temu-case__study .temu-case__description { color: rgb(48 32 23 / 73%); }
 </style>
 
 <style id="hot-cover-theme">
@@ -673,21 +729,26 @@ body.work-mode > header[data-theme="dark"] nav .portfolio-nav-link[data-action="
 </style>
 <style id="project-detail-typography">
 body:has(> #project:not([hidden])) > header {
-  --surface: #ffe2ab;
-  --temu-nav-accent: #86330a;
-  background: #fff6ddf5;
-  border-color: #e6c58d;
+  --surface: #ff6a00;
+  --temu-nav-accent: #fff;
+  color: #fff;
+  background: #0b0b0cf5;
+  border-color: #ffffff40;
 }
 body:has(> #project:not([hidden])) > header .portfolio-nav-link[data-action="Work"] {
   background: var(--surface);
-  color: var(--temu-nav-accent);
+  color: #09080e;
+}
+body:has(> #project:not([hidden])) > header .nav-hover-pill {
+  background: rgb(255 106 0 / 30%);
 }
 body:has(> #project:not([hidden])) > header .resume-link {
   border-color: var(--temu-nav-accent);
   color: var(--temu-nav-accent);
 }
 body:has(> #project:not([hidden])) > header .resume-link:hover {
-  background: var(--surface);
+  color: #09080e;
+  background: #fff;
 }
 
 :is(#project, #hotProject, #goldProject, #highlightProject, #planetProject, #experimentProject) {
@@ -1244,15 +1305,19 @@ body:has(> #experimentProject:not([hidden])) > header .pill:hover {
   width: min(100%, 15rem);
 }
 .highlight-process figure { margin: 0; }
-.highlight-process img {
-  display: block;
+.highlight-process__image {
   box-sizing: border-box;
   width: 100%;
-  height: auto;
   aspect-ratio: 3 / 4;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: .3rem;
-  object-fit: contain;
+}
+.highlight-process__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .highlight-process figcaption {
   margin-top: .45rem;
@@ -2115,7 +2180,7 @@ if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduce
     </dl>
 </section>
 </main>
-<main id="project" hidden><div class="project-page"><div class="project-topline"><span>Project 01 / TEMU消息设计</span></div><section class="project-stage"><div class="project-gallery" id="projectGallery" role="group" aria-label="Temu 创意作品轮播"></div><div class="project-copy"><h1><video class="project-copy__video" src="./temu创意设计素材/edit/temu-logo-inflate-deflate-loop.webm" autoplay loop muted playsinline aria-hidden="true"></video>创意设计</h1><p>负责 TEMU 电商平台多市场节日及营销活动的视觉设计，覆盖欧美、日本、韩国等多个市场。<br><br>设计前期，针对不同国家开展本土文化与竞品视觉调研，收集当地美食、风景、传统工艺、节日习俗、服饰、建筑及动植物等文化元素，同时分析当地竞品平台的视觉风格、设计元素与动效表现，从中提炼具有地域特色的创意元素，构建每套设计的核心视觉方向。<br><br>在此基础上，综合运用插画、色彩搭配与动效设计，以 GIF 为主要呈现形式，累计完成 100+ 组营销视觉作品，涵盖促销折扣、返现活动及节日主题等，满足不同市场的多样化营销需求。</p></div></section></div><div id="temu-case"></div><button id="projectBack" class="project-back" type="button">Back to work</button></main><main id="hotProject" data-nav-theme="dark" hidden><div class="hot-page"><div class="hot-cover-band"><div class="hot-topline"><span class="hot-topline__route">PROJECT / 02</span><span>金融产品视觉 / FINANCIAL VISUAL</span></div><section class="hot-hero" id="hot-cover"><div class="hot-hero__copy"><h1>热门<br><em>好赛道</em></h1><p class="hot-hero__english">HOT TRACK</p><p class="hot-hero__subtitle">Visual Strategy &amp; Marketing Evolution</p><p class="hot-hero__intro">支付宝基金销售小程序「热门好赛道」视觉升级项目。以年轻用户群体为切入点，围绕科技感与未来感展开视觉探索，先后完成基础视觉优化与营销视觉升级两个阶段，通过视觉体系重塑、主题插画及动效设计，强化页面的品牌识别与营销表现力。</p><dl class="hot-meta"><div><dt>Year</dt><dd>2022</dd></div><div><dt>Role</dt><dd>Visual design</dd></div><div><dt>Format</dt><dd>UI / Illustration / Motion</dd></div></dl></div><div class="hot-hero__collage"><figure class="hot-media hot-hero__cover-image"><video autoplay loop muted playsinline preload="metadata"><source src="./%E5%B0%81%E9%9D%A2%E5%9B%BE%E7%89%87%E7%B4%A0%E6%9D%90/hot-track-work-cover.mp4" type="video/mp4"></video></figure></div></section></div><section class="hot-section" id="hot-overview"><div class="hot-section__heading"><p class="hot-section__index">01 / OVERVIEW</p><h2><span>Project background &amp; design challenge</span>项目背景与设计挑战</h2></div><div class="hot-section__body"><p>「热门好赛道」是支付宝基金销售小程序中的主题视觉项目，面向年轻用户群体，旨在通过更具吸引力的视觉表达呈现基金投资主题。<br><br>项目围绕原有页面布局与视觉失衡问题展开优化，先后经历基础视觉调整与营销视觉升级两个阶段，从页面结构、视觉表现到主题插画与动效设计，逐步构建更具协调性与营销吸引力的视觉体验。</p><div class="hot-grid hot-grid--three"><article class="hot-challenge"><strong>01 — 页面布局梳理<br><small>LAYOUT OPTIMIZATION</small></strong><p>重新梳理页面内容结构与布局关系，优化各视觉元素的组织方式，建立更加合理的页面构成。</p></article><article class="hot-challenge"><strong>02 — 视觉平衡重塑<br><small>VISUAL BALANCE</small></strong><p>调整画面比例、色彩关系与视觉重心，改善页面整体失衡的问题，提升视觉表现的协调性。</p></article><article class="hot-challenge"><strong>03 — 营销视觉强化<br><small>MARKETING APPEAL</small></strong><p>在基础视觉优化之上，进一步强化主题表现与营销氛围，提升页面的视觉吸引力。</p></article></div></div></section><section class="hot-section" id="hot-old-analysis"><div class="hot-section__heading"><p class="hot-section__index">02 / ANALYSIS</p><h2><span>Old version analysis</span>旧版视觉分析</h2></div><div class="hot-section__body"><p>对原有页面进行视觉梳理，从整体布局、画面比例与视觉重心等维度分析现有设计问题。通过旧版页面截图还原原始视觉状态，为后续页面结构调整与视觉优化提供依据。</p><div class="hot-stack"><div class="hot-grid hot-grid--four"><figure class="hot-media hot-media--phone"><img src="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E6%97%A7%E7%89%881.png" alt="旧版 UI 1"></figure><figure class="hot-media hot-media--phone"><img src="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E6%97%A7%E7%89%882.png" alt="旧版 UI 2"></figure><figure class="hot-media hot-media--phone"><img src="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E6%97%A7%E7%89%883.png" alt="旧版 UI 3"></figure><figure class="hot-media hot-media--phone"><img src="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E6%97%A7%E7%89%884.png" alt="旧版 UI 4"></figure></div><div class="hot-grid"><article class="hot-challenge"><strong>布局关系<br><small>LAYOUT STRUCTURE</small></strong><p>页面元素的排列与分布缺乏协调，整体布局关系需要重新梳理。</p></article><article class="hot-challenge"><strong>画面比例<br><small>VISUAL PROPORTION</small></strong><p>不同内容区域的视觉占比不够协调，需要重新调整画面比例与空间分配。</p></article><article class="hot-challenge"><strong>视觉重心<br><small>VISUAL HIERARCHY</small></strong><p>页面缺乏明确的视觉重点，需要优化元素之间的主次关系与视觉引导。</p></article></div></div></div></section><section class="hot-section" id="hot-user"><div class="hot-section__heading"><p class="hot-section__index">03 / USER</p><h2><span>User analysis &amp; needs</span>用户分析与用户需求</h2></div><div class="hot-section__body"><p>围绕年轻用户的浏览习惯与基金赛道内容的使用场景，梳理用户在信息获取、内容理解、页面浏览及操作体验中的核心需求，为后续视觉设计与信息呈现提供方向。</p><div class="hot-list"><p><b>01</b><strong>快速获取关键信息</strong><span>用户希望快速了解不同赛道的核心内容，减少信息查找成本。</span></p><p><b>02</b><strong>直观理解赛道内容</strong><span>通过清晰的信息组织与视觉表达，帮助用户理解不同赛道的主题与特点。</span></p><p><b>03</b><strong>顺畅完成页面浏览</strong><span>页面结构清晰，操作路径明确，让用户能够顺畅地浏览和查找内容。</span></p><p><b>04</b><strong>建立清晰的视觉认知</strong><span>通过统一的视觉语言、合理的信息层级与规范的页面呈现，提升整体体验。</span></p></div></div></section><section class="hot-section" id="hot-strategy"><div class="hot-section__heading"><p class="hot-section__index">04 / STRATEGY</p><h2><span>Design goals &amp; strategy</span>设计目标与设计策略</h2></div><div class="hot-section__body hot-strategy-body"><div class="hot-strategy-detail"><p>围绕年轻用户的视觉偏好与产品营销需求，从基础视觉优化到营销氛围升级，分阶段建立更具品牌辨识度、视觉吸引力与内容表现力的页面体验。</p><div class="hot-strategy-progress"><span></span></div></div><div class="hot-strategy-rail"><div class="hot-strategy-track"><article class="hot-strategy-card"><figure class="hot-media hot-media--wide hot-media--green hot-strategy-media" data-media-path="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E5%9B%BE%E7%89%87%E8%8A%82%E7%82%B9%202%20%281%29.png"><img src="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E5%9B%BE%E7%89%87%E8%8A%82%E7%82%B9%202%20%281%29.png" alt="第一阶段 基础视觉优化"></figure><h3>基础视觉体系优化</h3><p>从视觉规范、信息层级到主题插画，建立统一的科技感视觉体系。</p></article><article class="hot-strategy-card"><figure class="hot-media hot-media--wide hot-media--accent hot-strategy-media" data-media-path="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E5%9B%BE%E7%89%87%E8%8A%82%E7%82%B9%202%20-%20%E5%89%AF%E6%9C%AC.png"><img src="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E5%9B%BE%E7%89%87%E8%8A%82%E7%82%B9%202%20-%20%E5%89%AF%E6%9C%AC.png" alt="第二阶段 营销视觉升级"></figure><h3>营销视觉体验升级</h3><p>从主题氛围、主视觉表现到动态设计，强化页面营销吸引力。</p></article></div></div></section><section class="hot-section" id="hot-inspiration"><div class="hot-section__body"><div class="hot-section__copy"><div class="hot-section__heading"><p class="hot-section__index">05 / INSPIRATION</p><h2>灵感探索</h2></div><p>围绕科技感、未来感与年轻化视觉表达，探索色彩、光影、伪3D形态及图形语言，为主题插画与整体视觉风格建立创作方向。</p></div><div class="hot-inspiration-collage" role="group" aria-label="灵感探索图片拼贴">
+<main id="project" hidden><div class="project-page"><div class="project-topline"><span>Project 01 / TEMU消息设计</span></div><section class="project-stage"><div class="project-gallery" id="projectGallery" role="group" aria-label="Temu 创意作品轮播"></div><div class="project-copy"><h1><video class="project-copy__video" src="./temu创意设计素材/edit/temu-logo-inflate-deflate-loop.webm?v=pingpong3" autoplay loop muted playsinline aria-hidden="true"></video>创意设计</h1><p>负责 TEMU 电商平台多市场节日及营销活动的视觉设计，覆盖欧美、日本、韩国等多个市场。<br><br>设计前期，针对不同国家开展本土文化与竞品视觉调研，收集当地美食、风景、传统工艺、节日习俗、服饰、建筑及动植物等文化元素，同时分析当地竞品平台的视觉风格、设计元素与动效表现，从中提炼具有地域特色的创意元素，构建每套设计的核心视觉方向。<br><br>在此基础上，综合运用插画、色彩搭配与动效设计，以 GIF 为主要呈现形式，累计完成 100+ 组营销视觉作品，涵盖促销折扣、返现活动及节日主题等，满足不同市场的多样化营销需求。</p></div></section></div><div id="temu-case"></div><button id="projectBack" class="project-back" type="button">Back to work</button></main><main id="hotProject" data-nav-theme="dark" hidden><div class="hot-page"><div class="hot-cover-band"><div class="hot-topline"><span class="hot-topline__route">PROJECT / 02</span><span>金融产品视觉 / FINANCIAL VISUAL</span></div><section class="hot-hero" id="hot-cover"><div class="hot-hero__copy"><h1>热门<br><em>好赛道</em></h1><p class="hot-hero__english">HOT TRACK</p><p class="hot-hero__subtitle">Visual Strategy &amp; Marketing Evolution</p><p class="hot-hero__intro">支付宝基金销售小程序「热门好赛道」视觉升级项目。以年轻用户群体为切入点，围绕科技感与未来感展开视觉探索，先后完成基础视觉优化与营销视觉升级两个阶段，通过视觉体系重塑、主题插画及动效设计，强化页面的品牌识别与营销表现力。</p><dl class="hot-meta"><div><dt>Year</dt><dd>2022</dd></div><div><dt>Role</dt><dd>Visual design</dd></div><div><dt>Format</dt><dd>UI / Illustration / Motion</dd></div></dl></div><div class="hot-hero__collage"><figure class="hot-media hot-hero__cover-image"><video autoplay loop muted playsinline preload="metadata"><source src="./%E5%B0%81%E9%9D%A2%E5%9B%BE%E7%89%87%E7%B4%A0%E6%9D%90/hot-track-work-cover.mp4" type="video/mp4"></video></figure></div></section></div><section class="hot-section" id="hot-overview"><div class="hot-section__heading"><p class="hot-section__index">01 / OVERVIEW</p><h2><span>Project background &amp; design challenge</span>项目背景与设计挑战</h2></div><div class="hot-section__body"><p>「热门好赛道」是支付宝基金销售小程序中的主题视觉项目，面向年轻用户群体，旨在通过更具吸引力的视觉表达呈现基金投资主题。<br><br>项目围绕原有页面布局与视觉失衡问题展开优化，先后经历基础视觉调整与营销视觉升级两个阶段，从页面结构、视觉表现到主题插画与动效设计，逐步构建更具协调性与营销吸引力的视觉体验。</p><div class="hot-grid hot-grid--three"><article class="hot-challenge"><strong>01 — 页面布局梳理<br><small>LAYOUT OPTIMIZATION</small></strong><p>重新梳理页面内容结构与布局关系，优化各视觉元素的组织方式，建立更加合理的页面构成。</p></article><article class="hot-challenge"><strong>02 — 视觉平衡重塑<br><small>VISUAL BALANCE</small></strong><p>调整画面比例、色彩关系与视觉重心，改善页面整体失衡的问题，提升视觉表现的协调性。</p></article><article class="hot-challenge"><strong>03 — 营销视觉强化<br><small>MARKETING APPEAL</small></strong><p>在基础视觉优化之上，进一步强化主题表现与营销氛围，提升页面的视觉吸引力。</p></article></div></div></section><section class="hot-section" id="hot-old-analysis"><div class="hot-section__heading"><p class="hot-section__index">02 / ANALYSIS</p><h2><span>Old version analysis</span>旧版视觉分析</h2></div><div class="hot-section__body"><p>对原有页面进行视觉梳理，从整体布局、画面比例与视觉重心等维度分析现有设计问题。通过旧版页面截图还原原始视觉状态，为后续页面结构调整与视觉优化提供依据。</p><div class="hot-stack"><div class="hot-grid hot-grid--four"><figure class="hot-media hot-media--phone"><img src="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E6%97%A7%E7%89%881.png" alt="旧版 UI 1"></figure><figure class="hot-media hot-media--phone"><img src="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E6%97%A7%E7%89%882.png" alt="旧版 UI 2"></figure><figure class="hot-media hot-media--phone"><img src="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E6%97%A7%E7%89%883.png" alt="旧版 UI 3"></figure><figure class="hot-media hot-media--phone"><img src="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E6%97%A7%E7%89%884.png" alt="旧版 UI 4"></figure></div><div class="hot-grid"><article class="hot-challenge"><strong>布局关系<br><small>LAYOUT STRUCTURE</small></strong><p>页面元素的排列与分布缺乏协调，整体布局关系需要重新梳理。</p></article><article class="hot-challenge"><strong>画面比例<br><small>VISUAL PROPORTION</small></strong><p>不同内容区域的视觉占比不够协调，需要重新调整画面比例与空间分配。</p></article><article class="hot-challenge"><strong>视觉重心<br><small>VISUAL HIERARCHY</small></strong><p>页面缺乏明确的视觉重点，需要优化元素之间的主次关系与视觉引导。</p></article></div></div></div></section><section class="hot-section" id="hot-user"><div class="hot-section__heading"><p class="hot-section__index">03 / USER</p><h2><span>User analysis &amp; needs</span>用户分析与用户需求</h2></div><div class="hot-section__body"><p>围绕年轻用户的浏览习惯与基金赛道内容的使用场景，梳理用户在信息获取、内容理解、页面浏览及操作体验中的核心需求，为后续视觉设计与信息呈现提供方向。</p><div class="hot-list"><p><b>01</b><strong>快速获取关键信息</strong><span>用户希望快速了解不同赛道的核心内容，减少信息查找成本。</span></p><p><b>02</b><strong>直观理解赛道内容</strong><span>通过清晰的信息组织与视觉表达，帮助用户理解不同赛道的主题与特点。</span></p><p><b>03</b><strong>顺畅完成页面浏览</strong><span>页面结构清晰，操作路径明确，让用户能够顺畅地浏览和查找内容。</span></p><p><b>04</b><strong>建立清晰的视觉认知</strong><span>通过统一的视觉语言、合理的信息层级与规范的页面呈现，提升整体体验。</span></p></div></div></section><section class="hot-section" id="hot-strategy"><div class="hot-section__heading"><p class="hot-section__index">04 / STRATEGY</p><h2><span>Design goals &amp; strategy</span>设计目标与设计策略</h2></div><div class="hot-section__body hot-strategy-body"><div class="hot-strategy-detail"><p>围绕年轻用户的视觉偏好与产品营销需求，从基础视觉优化到营销氛围升级，分阶段建立更具品牌辨识度、视觉吸引力与内容表现力的页面体验。</p><div class="hot-strategy-progress"><span></span></div></div><div class="hot-strategy-rail"><div class="hot-strategy-track"><article class="hot-strategy-card"><figure class="hot-media hot-media--wide hot-media--green hot-strategy-media" data-media-path="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E5%9B%BE%E7%89%87%E8%8A%82%E7%82%B9%202%20%281%29.png"><img src="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E5%9B%BE%E7%89%87%E8%8A%82%E7%82%B9%202%20%281%29.png" alt="第一阶段 基础视觉优化"></figure><h3>基础视觉体系优化</h3><p>从视觉规范、信息层级到主题插画，建立统一的科技感视觉体系。</p></article><article class="hot-strategy-card"><figure class="hot-media hot-media--wide hot-media--accent hot-strategy-media" data-media-path="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E5%9B%BE%E7%89%87%E8%8A%82%E7%82%B9%202%20-%20%E5%89%AF%E6%9C%AC.png"><img src="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E5%9B%BE%E7%89%87%E8%8A%82%E7%82%B9%202%20-%20%E5%89%AF%E6%9C%AC.png" alt="第二阶段 营销视觉升级"></figure><h3>营销视觉体验升级</h3><p>从主题氛围、主视觉表现到动态设计，强化页面营销吸引力。</p></article></div></div></section><section class="hot-section" id="hot-inspiration"><div class="hot-section__body"><div class="hot-section__copy"><div class="hot-section__heading"><p class="hot-section__index">05 / INSPIRATION</p><h2>灵感探索</h2></div><p>围绕科技感、未来感与年轻化视觉表达，探索色彩、光影、伪3D形态及图形语言，为主题插画与整体视觉风格建立创作方向。</p></div><div class="hot-inspiration-collage" role="group" aria-label="灵感探索图片拼贴">
   <figure><img src="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E5%9B%BE%E7%89%87%E8%8A%82%E7%82%B9%209.png" width="1776" height="2368" alt="戴紫色霓虹护目镜的未来人物" loading="lazy" decoding="async"></figure>
   <figure><img src="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E5%9B%BE%E7%89%87%E8%8A%82%E7%82%B9%2010%201.png" width="2496" height="1664" alt="紫色灯光下的概念跑车" loading="lazy" decoding="async"></figure>
   <figure><img src="./%E7%83%AD%E9%97%A8%E5%A5%BD%E8%B5%9B%E9%81%93%E7%B4%A0%E6%9D%90/%E5%9B%BE%E7%89%87%E8%8A%82%E7%82%B9%2011.png" width="2496" height="1664" alt="交错的蓝紫色霓虹光带" loading="lazy" decoding="async"></figure>
@@ -2171,15 +2236,15 @@ if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduce
 </section>
 <section class="hot-section" id="highlight-showcase"><div class="hot-section__heading"><p class="hot-section__index">03 / ILLUSTRATION SHOWCASE</p><h2><span>Theme illustration showcase</span>主题插画展示</h2></div><div class="hot-section__body"><div class="highlight-art-group"><div class="highlight-art-copy"><p class="gold-branch-label">A / 第一组主题插画</p><h3>圆形装饰主题</h3><p>以圆形为核心构图语言，通过装饰元素、色彩组合与图形层次，营造富有节奏感与情绪感染力的主题视觉。</p></div><figure class="hot-media"><img src="./%E9%AB%98%E5%85%89%E6%97%B6%E5%88%BB%E7%B4%A0%E6%9D%90/%E5%9B%BE1.png" alt="圆形装饰主题插画" width="1776" height="2368" loading="lazy" decoding="async"></figure>
 <ol class="highlight-process" aria-label="绘画步骤">
-  <li><figure><img src="./高光时刻素材/1.png" alt="圆形装饰主题的构图草稿" width="325" height="433" loading="lazy" decoding="async"><figcaption>构图草稿</figcaption></figure></li>
-  <li><figure><img src="./高光时刻素材/2.png" alt="圆形装饰主题的细化线稿" width="325" height="433" loading="lazy" decoding="async"><figcaption>细化线稿</figcaption></figure></li>
-  <li><figure><img src="./高光时刻素材/3.png" alt="圆形装饰主题的上色成品" width="325" height="433" loading="lazy" decoding="async"><figcaption>最终成品</figcaption></figure></li>
+  <li><figure><div class="highlight-process__image"><img src="./高光时刻素材/1.png" alt="圆形装饰主题的构图草稿" width="325" height="433" loading="lazy" decoding="async"></div><figcaption>构图草稿</figcaption></figure></li>
+  <li><figure><div class="highlight-process__image"><img src="./高光时刻素材/2.png" alt="圆形装饰主题的细化线稿" width="325" height="433" loading="lazy" decoding="async"></div><figcaption>细化线稿</figcaption></figure></li>
+  <li><figure><div class="highlight-process__image"><img src="./高光时刻素材/3.png" alt="圆形装饰主题的上色成品" width="325" height="433" loading="lazy" decoding="async"></div><figcaption>最终成品</figcaption></figure></li>
 </ol>
 </div><div class="highlight-art-group"><div class="highlight-art-copy"><p class="gold-branch-label">B / 第二组主题插画</p><h3>山水意境主题</h3><p>以山水意象为视觉切入点，通过自然元素、空间层次与色彩氛围，构建富有意境与情感表达的主题插画。</p></div><figure class="hot-media"><img src="./%E9%AB%98%E5%85%89%E6%97%B6%E5%88%BB%E7%B4%A0%E6%9D%90/%E5%9B%BE2.png" alt="山水意境主题插画" width="1776" height="2368" loading="lazy" decoding="async"></figure>
 <ol class="highlight-process" aria-label="绘画步骤">
-  <li><figure><img src="./高光时刻素材/11.png" alt="山水意境主题的构图草稿" width="325" height="433" loading="lazy" decoding="async"><figcaption>构图草稿</figcaption></figure></li>
-  <li><figure><img src="./高光时刻素材/22.png" alt="山水意境主题的细化线稿" width="325" height="433" loading="lazy" decoding="async"><figcaption>细化线稿</figcaption></figure></li>
-  <li><figure><img src="./高光时刻素材/33.png" alt="山水意境主题的上色成品" width="325" height="433" loading="lazy" decoding="async"><figcaption>最终成品</figcaption></figure></li>
+  <li><figure><div class="highlight-process__image"><img src="./高光时刻素材/11.png" alt="山水意境主题的构图草稿" width="325" height="433" loading="lazy" decoding="async"></div><figcaption>构图草稿</figcaption></figure></li>
+  <li><figure><div class="highlight-process__image"><img src="./高光时刻素材/22.png" alt="山水意境主题的细化线稿" width="325" height="433" loading="lazy" decoding="async"></div><figcaption>细化线稿</figcaption></figure></li>
+  <li><figure><div class="highlight-process__image"><img src="./高光时刻素材/33.png" alt="山水意境主题的上色成品" width="325" height="433" loading="lazy" decoding="async"></div><figcaption>最终成品</figcaption></figure></li>
 </ol>
 </div></div></section><section class="hot-section" id="highlight-application"><div class="hot-section__body"><div class="hot-section__copy"><div class="hot-section__heading"><p class="hot-section__index">04 / APPLICATION</p><h2><span>Application</span>页面应用</h2></div><p>将两组主题插画延展至实际产品页面，通过构图适配、色彩延续与信息层级组织，实现插画语言与产品界面的融合，在保证信息可读性的同时强化页面的主题氛围与视觉记忆点。</p></div><figure class="hot-media hot-media--wide hot-media--accent"><img src="./高光时刻素材/Frame%209.png" width="1600" height="900" loading="lazy" decoding="async" alt="投资高光页面中时间行者与知识达人的手机界面展示"></figure></div></section><section class="hot-section" id="highlight-reflection"><div class="hot-section__heading"><p class="hot-section__index">05 / DESIGN REFLECTION</p><h2><span>Design reflection</span>设计复盘</h2></div><div class="hot-section__body"><p>从主题概念、插画创作到页面视觉应用，探索不同视觉风格在产品场景中的表达方式，思考艺术表现、情绪价值与产品功能之间的平衡。</p><div class="highlight-reflection"><article class="hot-challenge"><strong>设计优势</strong><p>通过差异化的主题插画与场景化视觉表达，丰富产品的情感体验与视觉辨识度。</p></article><article class="hot-challenge"><strong>待优化方向</strong><p>进一步完善插画素材的延展与复用机制，提升不同页面场景下的视觉适配能力。</p></article><article class="hot-challenge"><strong>未来思考</strong><p>持续探索插画语言与产品体验的结合方式，让视觉设计不仅服务于美感，也承担情感传递与价值表达的作用。</p></article></div></div></section></div><button id="highlightBackWork" class="project-back" type="button">Back to work</button></main><main id="planetProject" hidden><div class="hot-page planet-page"><div class="planet-cover-band"><div class="hot-topline"><span class="hot-topline__route">PROJECT / 05</span><span>投教星球 / EDUCATIONAL PLANET</span></div><section class="hot-hero" id="planet-cover"><div class="hot-hero__copy"><p class="hot-kicker">Financial education visual</p><h1>投教<br><em>星球</em></h1><p class="hot-hero__english">EDUCATIONAL PLANET</p><p class="hot-hero__subtitle">Illustration &amp; Visual Application</p><p class="hot-hero__intro">围绕金融投教场景，以星球角色为视觉载体，将专业的金融知识转化为更具趣味性与亲和力的视觉表达，构建轻松、易理解的投教视觉体验。</p><dl class="hot-meta"><div><dt>Year</dt><dd>2023</dd></div><div><dt>Role</dt><dd>Visual design</dd></div><div><dt>Format</dt><dd>Illustration / UI</dd></div></dl></div><div class="hot-hero__collage"><figure class="hot-media planet-cover"><video src="./投教星球素材/edit/planet-cover-7-h264.mp4" aria-label="投教星球项目封面视频" autoplay muted loop playsinline preload="metadata"></video></figure></div></section></div><section class="hot-section" id="planet-overview"><div class="hot-section__heading"><p class="hot-section__index">01 / OVERVIEW</p><h2><span>Project overview</span>项目概述</h2></div><div class="hot-section__body"><p>以金融知识传播与用户认知需求为出发点，通过星球角色塑造、主题场景构建与页面视觉设计，探索金融投教内容更具趣味性和亲和力的表达方式。</p><div class="planet-overview-grid"><article class="planet-overview-card"><strong>项目背景</strong><p>金融投教内容具有一定的专业性，需要通过更加直观、轻松的视觉语言降低用户的认知门槛。</p></article><article class="planet-overview-card"><strong>设计目标</strong><p>建立具有趣味性、亲和力与辨识度的投教视觉语言，兼顾金融内容的专业性与视觉吸引力。</p></article><article class="planet-overview-card"><strong>个人负责</strong><p>星球造型设计、主题场景插画、视觉元素延展及产品页面视觉应用。</p></article></div></div></section><section class="hot-section" id="planet-characters">
   <div class="hot-section__heading">
@@ -3128,6 +3193,7 @@ function setupCoverMotion() {
 }
 const startCoverIntro = setupCoverMotion();
 
+
 if (loaderRise) {
   await loaderRise;
   await gsap.to(loaderFill, { level: 1, duration: .46, ease: 'power1.inOut', onUpdate: drawLoaderWater });
@@ -3139,6 +3205,10 @@ const contrastCursor = document.createElement('div');
 contrastCursor.className = 'portfolio-contrast-cursor';
 contrastCursor.setAttribute('aria-hidden', 'true');
 document.body.append(contrastCursor);
+const morphCursor = document.createElement('div');
+morphCursor.className = 'portfolio-morph-cursor';
+morphCursor.setAttribute('aria-hidden', 'true');
+document.body.append(morphCursor);
 const contrastCursorMedia = matchMedia('(any-hover: hover) and (any-pointer: fine)');
 const contrastCursorRoot = document.documentElement;
 const morphCursorTarget = ':is(a[href], [role="button"]:not([aria-disabled="true"]), summary, .work-card--link):not(button, header *, .project-back, .project-navigation *)';
@@ -3146,17 +3216,19 @@ let contrastPointer = null;
 
 function hideContrastCursor() {
   contrastPointer = null;
-  contrastCursorRoot.classList.remove('has-contrast-cursor');
+  contrastCursorRoot.classList.remove('has-contrast-cursor', 'has-morph-cursor');
 }
 function updateContrastCursor() {
   if (!contrastPointer) return;
   const {x, y} = contrastPointer;
   const target = document.elementFromPoint(x, y);
-  const useContrastCursor = target && !target.closest(morphCursorTarget + ', dialog, video[controls], input, textarea, select, [contenteditable], .home-cover__handle');
+  const useContrastCursor = target && !target.closest('dialog, video[controls], input, textarea, select, [contenteditable], .home-cover__handle');
   if (useContrastCursor) {
     contrastCursor.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+    morphCursor.style.transform = contrastCursor.style.transform;
   }
   contrastCursorRoot.classList.toggle('has-contrast-cursor', Boolean(useContrastCursor));
+  contrastCursorRoot.classList.toggle('has-morph-cursor', Boolean(useContrastCursor && target.closest(morphCursorTarget)));
 }
 document.addEventListener('pointermove', event => {
   if (event.pointerType !== 'mouse' || !contrastCursorMedia.matches) {
@@ -3859,7 +3931,8 @@ function updatePortfolioNav() {
   updateAboutCat();
   const workTop = $('#work').getBoundingClientRect().top;
   hero.inert = workTop <= 0;
-  const headerBottom = $('body > header').getBoundingClientRect().bottom;
+  const header = document.querySelector('body > header');
+  const headerBottom = header.offsetTop + header.offsetHeight;
   const aboutTop = $('#about').getBoundingClientRect().top;
   const contactTop = $('#contact').getBoundingClientRect().top;
   const section = contactTop <= headerBottom ? 'contact' : aboutTop <= headerBottom ? 'about' : workTop <= headerBottom ? 'work' : 'top';
@@ -3872,10 +3945,48 @@ addEventListener('resize', updatePortfolioNav);
 
 function syncRoute(){if(location.hash==='#contact')showContact();else if(location.hash==='#about'||location.hash==='#about-experience')showAbout();else if(location.hash==='#about-details')showPortfolio('about','about-details');else if(location.hash==='#work')showWork();else if(location.hash==='#project-temu')showProject();else if(location.hash==='#project-hot-track')showHotProject();else if(location.hash==='#project-gold')showGoldProject();else if(location.hash==='#project-highlight')showHighlightProject();else if(location.hash==='#project-planet')showPlanetProject();else if(location.hash==='#project-experiments')showVisualExperiments();else showHome()}
 const siteHeader=document.querySelector('body > header');
+let prevHeaderScroll = window.scrollY;
+let headerDirection = 0;
+let headerTravel = 0;
+
+function revealSiteHeader() {
+  siteHeader.classList.remove('is-scroll-hidden');
+  headerTravel = 0;
+}
+
+addEventListener('scroll', () => {
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+  const currentScroll = Math.min(maxScroll, Math.max(0, window.scrollY));
+  const change = currentScroll - prevHeaderScroll;
+  prevHeaderScroll = currentScroll;
+  if (currentScroll <= 12 || siteHeader.classList.contains('open')) {
+    revealSiteHeader();
+    return;
+  }
+  if (!change) return;
+  const direction = Math.sign(change);
+  if (direction !== headerDirection) {
+    headerDirection = direction;
+    headerTravel = 0;
+  }
+  headerTravel += Math.abs(change);
+  if (direction < 0 && headerTravel >= 5) revealSiteHeader();
+  if (direction > 0 && currentScroll > siteHeader.offsetTop + siteHeader.offsetHeight && headerTravel >= 10) {
+    siteHeader.classList.add('is-scroll-hidden');
+  }
+}, { passive: true });
+
+addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || !siteHeader.classList.contains('is-scroll-hidden')) return;
+  if (event.clientY <= siteHeader.offsetTop + siteHeader.offsetHeight) revealSiteHeader();
+}, { passive: true });
+
+siteHeader.addEventListener('focusin', event => {
+  if (event.target.matches(':focus-visible')) revealSiteHeader();
+});
 const darkNavSections=[...document.querySelectorAll('[data-nav-theme="dark"]')];
 function updateNavTheme(){
-  const headerRect=siteHeader.getBoundingClientRect();
-  const center=headerRect.top+headerRect.height/2;
+  const center = siteHeader.offsetTop + siteHeader.offsetHeight / 2;
   const dark=darkNavSections.some(section=>{
     const {top,bottom}=section.getBoundingClientRect();
     return top<=center && center<bottom;
@@ -3902,7 +4013,7 @@ document.querySelectorAll('[data-action]').forEach(control => {
 });
 syncRoute();
 updateNavTheme();
-const strategyTrack=$('#hot-strategy .hot-strategy-track');const strategyProgress=$('#hot-strategy .hot-strategy-progress span');let strategyIndex=0;const updateStrategy=()=>{if(!strategyTrack)return;const rail=strategyTrack.parentElement;const card=strategyTrack.children[1];const shift=Math.max(0,card.offsetLeft+card.offsetWidth-rail.clientWidth);strategyTrack.style.transform=strategyIndex?'translateX(-'+shift+'px)':'translateX(0)';if(strategyProgress)strategyProgress.style.width=strategyIndex?'100%':'50%'};strategyTrack?.querySelectorAll('.hot-strategy-card').forEach((card,index)=>card.addEventListener('pointerenter',()=>{strategyIndex=index;updateStrategy()}));updateStrategy();</script><main id="experimentProject" hidden><div class="experiment-page"><div class="experiment-cover-band"><div class="hot-topline"><span class="hot-topline__route">PROJECT / 06</span><span>视觉设计练习 / VISUAL EXPERIMENTS</span></div><section class="experiment-hero" id="experiment-cover"><div class="experiment-copy"><p class="experiment-kicker">Personal visual studies</p><h1>视觉设计<br><em>练习</em></h1><p class="experiment-english">VISUAL EXPERIMENTS</p><p class="experiment-intro">以插画、字体与营销视觉为线索，记录不同媒介中的视觉实验与创作练习。</p><div class="experiment-tags"><span>Illustration</span><span>Commercial Visual</span><span>Visual Study</span></div></div><div class="experiment-hero-visual"><figure class="hot-media hot-media--wide hot-media--orange"><video src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/edit/visual-experiments-cover-loop.mp4" poster="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/edit/visual-experiments-cover-poster.jpg" aria-label="视觉设计练习封面动画" muted loop playsinline preload="none"></video></figure></div></section></div><section class="experiment-section" id="experiment-game-extra"><div class="experiment-section-heading"><p class="experiment-index">01 / MOTION VISUAL</p></div><div class="experiment-gallery experiment-gallery--game-row"><figure class="hot-media hot-media--wide hot-media--orange"><video autoplay loop muted playsinline preload="metadata"><source src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/%E5%BE%AE%E4%BF%A1%E8%A7%86%E9%A2%912026-11-26_084239_566.mp4" type="video/mp4"></video></figure><figure class="hot-media hot-media--wide"><video autoplay loop muted playsinline preload="metadata"><source src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/%E5%BE%AE%E4%BF%A1%E8%A7%86%E9%A2%912026-11-26_084254_120.mp4" type="video/mp4"></video></figure><figure class="hot-media hot-media--wide"><video autoplay loop muted playsinline preload="metadata"><source src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/%E5%BE%AE%E4%BF%A1%E8%A7%86%E9%A2%912026-11-26_084259_423.mp4" type="video/mp4"></video></figure><figure class="hot-media hot-media--wide"><video autoplay loop muted playsinline preload="metadata"><source src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/%E5%BE%AE%E4%BF%A1%E8%A7%86%E9%A2%912026-11-26_084304_369.mp4" type="video/mp4"></video></figure></div></section>
+const strategyTrack=$('#hot-strategy .hot-strategy-track');const strategyProgress=$('#hot-strategy .hot-strategy-progress span');let strategyIndex=0;const updateStrategy=()=>{if(!strategyTrack)return;const rail=strategyTrack.parentElement;const card=strategyTrack.children[1];const shift=Math.max(0,card.offsetLeft+card.offsetWidth-rail.clientWidth);strategyTrack.style.transform=strategyIndex?'translateX(-'+shift+'px)':'translateX(0)';if(strategyProgress)strategyProgress.style.width=strategyIndex?'100%':'50%'};strategyTrack?.querySelectorAll('.hot-strategy-card').forEach((card,index)=>card.addEventListener('pointerenter',()=>{strategyIndex=index;updateStrategy()}));updateStrategy();</script><main id="experimentProject" hidden><div class="experiment-page"><div class="experiment-cover-band"><div class="hot-topline"><span class="hot-topline__route">PROJECT / 06</span><span>视觉设计练习 / VISUAL EXPERIMENTS</span></div><section class="experiment-hero" id="experiment-cover"><div class="experiment-copy"><p class="experiment-kicker">Personal visual studies</p><h1>视觉设计<br><em>练习</em></h1><p class="experiment-english">VISUAL EXPERIMENTS</p><p class="experiment-intro">以插画、字体与营销视觉为线索，记录不同媒介中的视觉实验与创作练习。</p><div class="experiment-tags"><span>Illustration</span><span>Commercial Visual</span><span>Visual Study</span></div></div><div class="experiment-hero-visual"><figure class="hot-media hot-media--wide hot-media--orange"><video src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/edit/visual-experiments-cover-loop.mp4?v=trim-loop" poster="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/edit/visual-experiments-cover-poster.jpg?v=trim-loop" aria-label="视觉设计练习封面动画" muted loop playsinline preload="none"></video></figure></div></section></div><section class="experiment-section" id="experiment-game-extra"><div class="experiment-section-heading"><p class="experiment-index">01 / MOTION VISUAL</p></div><div class="experiment-gallery experiment-gallery--game-row"><figure class="hot-media hot-media--wide hot-media--orange"><video autoplay loop muted playsinline preload="metadata"><source src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/%E5%BE%AE%E4%BF%A1%E8%A7%86%E9%A2%912026-11-26_084239_566.mp4" type="video/mp4"></video></figure><figure class="hot-media hot-media--wide"><video autoplay loop muted playsinline preload="metadata"><source src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/%E5%BE%AE%E4%BF%A1%E8%A7%86%E9%A2%912026-11-26_084254_120.mp4" type="video/mp4"></video></figure><figure class="hot-media hot-media--wide"><video autoplay loop muted playsinline preload="metadata"><source src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/%E5%BE%AE%E4%BF%A1%E8%A7%86%E9%A2%912026-11-26_084259_423.mp4" type="video/mp4"></video></figure><figure class="hot-media hot-media--wide"><video autoplay loop muted playsinline preload="metadata"><source src="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E7%BB%83%E4%B9%A0%E7%B4%A0%E6%9D%90/%E5%BE%AE%E4%BF%A1%E8%A7%86%E9%A2%912026-11-26_084304_369.mp4" type="video/mp4"></video></figure></div></section>
 <section class="experiment-section" id="experiment-ui" aria-labelledby="experiment-ui-title">
   <div class="experiment-section-heading">
     <p class="experiment-index" id="experiment-ui-title">02 / UI VISUAL</p>
